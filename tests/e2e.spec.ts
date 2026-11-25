@@ -68,5 +68,9 @@ test("Create user,login, order 2 items, payment", async ({ page }) => {
     await expect(myAccountPage.items.first()).toBeVisible();
     await expect(myAccountPage.items.last()).toBeVisible();
     await expect(myAccountPage.logoutBtn).toBeEnabled();
+
+    await myAccountPage.logout();
+    await expect(page).toHaveURL('/login');
+    await expect(loginPage.loginButton).toBeVisible();
 });
 
