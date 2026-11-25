@@ -3,12 +3,11 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test:e2e": "playwright test",
-    "test:e2e:headed": "playwright test --headed",
-    "test:e2e:one": "playwright test tests/e2e.spec.ts",
-    "test:e2e:debug": "playwright test --debug",
-    "api": "npx playwright test --project=api-tests",
-    "ui-e2e": "npx playwright test --project=e2e-tests "
+    "test": "playwright test --project=e2e-tests --project=api-tests",
+    "test:e2e": "playwright test --project=e2e-tests",
+    "test:e2e:headed": "playwright test --project=e2e-tests --headed",
+    "test:e2e:debug": "playwright test --project=e2e-tests --debug",
+    "test:api": "playwright test --project=api-tests"
   },
   "keywords": [],
   "author": "",
