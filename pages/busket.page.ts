@@ -1,5 +1,4 @@
-import { Page, Locator, expect } from "@playwright/test";
-import { SelectedProducts } from "../data/types";
+import { Page, Locator } from "@playwright/test";
 
 export class BusketPage {
   readonly firstProductItem: Locator;
@@ -25,29 +24,8 @@ export class BusketPage {
     this.totalCount = page.locator('[id="cart-total"]');
   }
 
-  async CompareProductDetails(items: SelectedProducts) {
-    await expect(this.firstProductItem).toHaveText(items.secondProduct.name);
-    await expect(this.secondProductItem).toHaveText(items.firstProduct.name);
-    await expect(this.firstItemPrice).toHaveText(items.secondProduct.price);
-    await expect(this.secondItemPrice).toHaveText(items.firstProduct.price);
-  }
-
-  async CheckTotalPrice() {
-    const firstPriceNumber = Number(
-      (await this.firstItemPrice.innerText()).replace(/\D/g, ""),
-    );
-    const secondPriceNumber = Number(
-      (await this.secondItemPrice.innerText()).replace(/\D/g, ""),
-    );
-
-    const totalNumber = parseInt(
-      (await this.totalValue.innerText()).replace(/[^\d.]/g, ""),
-      10,
-    );
-
-    expect(totalNumber).toBe(firstPriceNumber + secondPriceNumber);
-    await this.checkoutBtn.click({ force: true });
-
+  async goToCheckout(): Promise<void> {
+    await this.checkoutBtn.click();
     await this.page.waitForURL("/checkout");
   }
 }

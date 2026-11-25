@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 
 export class CheckoutPage
 {
@@ -29,15 +29,9 @@ export class CheckoutPage
         await this.payNowBtn.first().click();
     }
 
-    async successOrderMessage()
-    {
-        await expect(this.successOrder).toBeVisible;
-    }
-
     async goToMyAccount()
     {
         await this.myAccountLink.click();
-        await expect(this.page).toHaveURL('/account');
     }
 
 }

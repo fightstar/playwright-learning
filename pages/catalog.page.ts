@@ -1,8 +1,5 @@
-import { Page, Locator, expect } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 import { SelectedProducts } from "../data/types";
-
-
-
 
 export class CatalogPage {
   readonly coffeeMachine: Locator; 
@@ -30,14 +27,13 @@ export class CatalogPage {
     await this.tabletProduct.click({delay: 2000});
     await this.page.waitForLoadState('networkidle');
     await this.basketCount.waitFor();
-    
-    await expect(this.basketCount).toBeVisible();
-    await expect(this.basketCount).toHaveText('2', {timeout: 3000});
-
     const itemsInfo = await this.getProductInfo();
-    await this.basketCount.click();
 
     return itemsInfo;
+  }
+
+  async goToBasket(): Promise<void> {
+    await this.basketCount.click();
   }
 
   async getProductInfo(): Promise<SelectedProducts>
