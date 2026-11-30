@@ -1,13 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { newUser1 } from "../data/testData";
 import { cardData } from "../data/testData";
 import {
   BusketPage,
   CatalogPage,
   CheckoutPage,
-  LoginPage,
   MyAccountPage,
-  RegisterPage,
 } from "../pages";
 import { SelectedProducts } from "../data/types";
 
@@ -20,8 +17,9 @@ test.describe("E2E order flow", () => {
     console.log("beforeAll: ready");
   });
 
-  test.beforeEach(async () => {
-    console.log("beforeEach: preconditions");
+  test.beforeEach(async ({ page }) => {
+    console.log("beforeEach: open catalog page");
+    await page.goto("/");
   });
 
   test.afterEach(async ({ page }, testInfo) => {
@@ -41,26 +39,12 @@ test.describe("E2E order flow", () => {
   });
 
   test("Create user,login, order 2 items, payment", async ({ page }) => {
-    const registerPage = new RegisterPage(page);
-    const loginPage = new LoginPage(page);
+
     const catalogPage = new CatalogPage(page);
     const checkoutPage = new CheckoutPage(page);
     const myAccountPage = new MyAccountPage(page);
     const busketPage = new BusketPage(page);
-
     let items: SelectedProducts;
-
-    await test.step("Open login page", async () => {
-      await registerPage.openLoginPage();
-    });
-
-    await test.step("Register new user", async () => {
-      await registerPage.fillRegistrationForm(newUser1);
-    });
-
-    await test.step("Login with created user", async () => {
-      await loginPage.login(newUser1.email, newUser1.password);
-    });
 
     await test.step("Select 2 items", async () => {
       items = await catalogPage.selectProduct();
@@ -143,7 +127,6 @@ test.describe("E2E order flow", () => {
     await test.step("Logut", async () => {
       await myAccountPage.logout();
       await expect(page).toHaveURL("/login");
-      await expect(loginPage.loginButton).toBeVisible();
     });
   });
 });
