@@ -15,6 +15,7 @@ dotenv.config({ path: './.env' });
  */
 export default defineConfig({
   testDir: "./tests",
+  timeout: 60 * 1000,
   globalTeardown: "./global-teardown.ts",
   /* Run tests in files in parallel */
   fullyParallel: false,
@@ -31,6 +32,8 @@ export default defineConfig({
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+    actionTimeout: 10 * 1000,
+    navigationTimeout: 10 * 1000,
     headless: false,
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
