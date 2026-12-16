@@ -8,7 +8,7 @@ jobs:
   e2e:
     name: E2E test
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CARD_EXPIRED_DATE: ${{secrets.CARD_EXPIRED_DATE}}
       UI_BASE_URL: ${{secrets.UI_BASE_URL}}
@@ -32,7 +32,7 @@ jobs:
   api:
     name: API test
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       API_BASE_URL: ${{secrets.API_BASE_URL}}
     steps:
