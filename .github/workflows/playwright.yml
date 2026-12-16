@@ -9,6 +9,9 @@ jobs:
     name: E2E test
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    env:
+      CARD_EXPIRED_DATE: ${{secrets.CARD_EXPIRED_DATE}}
+      UI_BASE_URL: ${{secrets.UI_BASE_URL}}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
@@ -30,6 +33,8 @@ jobs:
     name: API test
     timeout-minutes: 10
     runs-on: ubuntu-latest
+    env:
+      API_BASE_URL: ${{secrets.API_BASE_URL}}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
